@@ -1,0 +1,22 @@
+{
+    "https://datanalytics-int.worldbank.org": {
+        "server_url": "https://datanalytics-int.worldbank.org",
+        "filename": "C:\\Users\\wb584706\\OneDrive - WBG\\Documents\\GitHub\\gld-platform",
+        "app_url": "https://datanalytics-int.worldbank.org/content/f657f177-5de7-45ee-b98a-c917506acfbe/",
+        "app_id": "1709",
+        "app_guid": "f657f177-5de7-45ee-b98a-c917506acfbe",
+        "title": "gld-platform",
+        "app_mode": "python-streamlit",
+        "app_store_version": 1
+    },
+    "https://w0lxdshyprd1c01.worldbank.org": {
+        "server_url": "https://w0lxdshyprd1c01.worldbank.org",
+        "filename": "C:\\Users\\wb584706\\OneDrive - WBG\\Documents\\GitHub\\gld-platform",
+        "app_url": "https://w0lxdshyprd1c01.worldbank.org/content/810798c5-7564-465c-ad90-a8eeead905eb/",
+        "app_id": "912",
+        "app_guid": "810798c5-7564-465c-ad90-a8eeead905eb",
+        "title": "gld-platform",
+        "app_mode": "python-streamlit",
+        "app_store_version": 1
+    }
+}
