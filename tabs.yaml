@@ -1,5 +1,5 @@
 - id: data
-  label: Data
+  label: Core Variables
   note: null
   groups:
     - label: Geographic Breakdown
@@ -86,7 +86,7 @@
 
 - id: area
   label: Area Disaggregation
-  note: "subnatid vars are admin units and represent different things in different countries and years. Sometimes not admin units."
+  note: "NOTE: Subnational identifiers vary by country and year. They typically represent administrative units such as regions or provinces, but their meaning and level of detail differ across surveys. Not all survey areas are uniform — coverage and boundaries may vary significantly within and across countries."
   groups:
     - label: Area Disaggregation
       cols:
@@ -101,30 +101,25 @@
 
 - id: occup
   label: Occupation Details
-  note: "ISCO depth: <75% ending in zero = likely 4-digit; ≥80% ending in zero = likely 3-digit; ≥80% ending in 00 = likely 2-digit. First jobs only."
+  note: "NOTE: Indicates the digit level at which occupations are most likely coded in this survey. Estimated by comparing codes against official ISCO-08 and ISCO-88 reference lists — a level is assigned when it accounts for at least 75% of observed codes."
   groups:
     - label: Occupation Details
       cols:
-        - {var: occup,         def: "Occupation type: 10 Categories"}
-        - {var: present,       def: "Occupation in ISCO codes"}
-        - {var: isco_version,  def: "ISCO version"}
-        - {var: likely_4digit, def: "Likely at 4 digits"}
-        - {var: likely_3digit, def: "Likely at 3 digits"}
-        - {var: likely_2digit, def: "Likely at 2 digits"}
+        - {var: occup,        def: "Occupation type: 10 Categories"}
+        - {var: isco_present, def: "Occupation in ISCO codes"}
+        - {var: isco_version, def: "ISCO version"}
+        - {var: isco_depth,   def: "Likely ISCO depth"}
 
 - id: industry
   label: Industry Details
-  note: "ISIC depth: Single letters (A–U) = Section; 2 digits = Division; 3 digits = Group; 4 digits = Class. Majority share ≥50% flags likely depth."
+  note: "NOTE: Likely ISIC depth is estimated based on digit level distribution of industry codes in the survey. A likely depth is assigned by analysing variation in the last digits of ISIC codes across the survey. Single letters (A–U) indicate section-level coding."
   groups:
     - label: Industry Details
       cols:
-        - {var: industrycat10,      def: "Industry type: 10 Categories"}
-        - {var: isic_present,       def: "Industry in ISIC codes"}
-        - {var: isic_version,       def: "ISIC version"}
-        - {var: isic_likely_4digit, def: "Likely at 4 digits (class)"}
-        - {var: isic_likely_3digit, def: "Likely at 3 digits (group)"}
-        - {var: isic_likely_2digit, def: "Likely at 2 digits (division)"}
-        - {var: section_present,    def: "Section level codes present (A–U)"}
+        - {var: industrycat10, def: "Industry type: 10 Categories"}
+        - {var: isic_present,  def: "Industry in ISIC codes"}
+        - {var: isic_version,  def: "ISIC version"}
+        - {var: isic_depth,    def: "Likely ISIC depth"}
 
 - id: secondjob
   label: Second Job
@@ -171,3 +166,14 @@
         - {var: wage_total_2_year,     def: "Wage: Second Job Year"}
         - {var: whours_2_year,         def: "Hours of work: Second Job Year"}
         - {var: unitwage_total_2_year, def: "Wage payment interval: Second Job Year"}
+
+- id: aioe
+  label: "AI Occupational Exposure"
+  note: "NOTE: Indicates whether AI Occupational Exposure (AIOE) scores are available for each survey. Only ISCO-08 coded surveys are scored."
+  groups:
+    - label: "AI Index"
+      cols:
+        - {var: isco_version, def: "ISCO Version"}
+        - {var: isco_depth,   def: "Likely ISCO depth"}
+        - {var: aioe_all,     def: "AIOE Available"}
+

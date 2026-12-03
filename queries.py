@@ -93,6 +93,23 @@ class QueryService:
         query = """
             SELECT *
             FROM prd_mega.sgld48.gld_variable_coverage
+            ORDER BY country, survey_year
         """
         return self.execute_query(query)
+    def get_aioe_coverage_flag(self):
+        """
+        Returns a country/survey_year/survey level flag indicating
+        whether aioe_all scores exist for that survey.
+        """
+        query = """
+            SELECT country, survey_year, survey, 'X' AS aioe_all
+            FROM prd_mega.sgld48.gld_occ_aioe_scores
+            WHERE aioe_all IS NOT NULL
+            GROUP BY country, survey_year, survey
+        """
+        return self.execute_query(query)
+
+
+
+
 
